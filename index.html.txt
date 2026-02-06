@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>90天奇蹟行動 - 巔峰領袖計畫</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .modal-active { overflow: hidden; }
+        .toast { transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-50 pb-32">
+
+    <!-- 頂部總覽區 (Dashboard) -->
+    <div class="bg-gradient-to-br from-orange-500 via-rose-500 to-pink-600 text-white pt-10 pb-24 px-6 rounded-b-[4rem] shadow-2xl relative">
+        <div class="flex justify-between items-start mb-6">
+            <div>
+                <h1 class="text-3xl font-black tracking-tighter text-white">90天奇蹟行動</h1>
+                <p class="text-orange-100 text-sm font-bold opacity-80 italic">巔峰領袖計畫</p>
+            </div>
+            <div class="bg-white/20 backdrop-blur-md p-3 rounded-2xl text-center border border-white/30 min-w-[70px]">
+                <p id="weekDisplay" class="text-[10px] font-bold uppercase opacity-80 text-white">Week 1</p>
+                <p id="dayDisplay" class="text-2xl font-black text-white">1<span class="text-xs opacity-60">/90</span></p>
+            </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-6 border border-white/20 shadow-inner">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-sm font-bold flex items-center gap-2 font-black tracking-widest uppercase text-white"><i data-lucide="trending-up" class="w-4 h-4"></i> 團隊總能量</span>
+                <span id="teamTotalScore" class="text-2xl font-black text-white">0 <span class="text-xs font-normal">P</span></span>
+            </div>
+            <div class="w-full bg-black/10 h-3 rounded-full overflow-hidden">
+                <div id="teamProgressBar" class="bg-gradient-to-r from-yellow-300 to-orange-400 h-full transition-all duration-1000" style="width: 0%"></div>
+            </div>
+            <p class="text-[10px] mt-2 opacity-70 text-center font-bold tracking-widest text-white uppercase">行正道 ‧ 奔未來 ‧ 永恆富裕</p>
+        </div>
+    </div>
+
+    <div class="max-w-md mx-auto px-4 -mt-12 relative z-10">
+        <!-- 戰友選擇列 -->
+        <div id="memberTabs" class="flex items-center gap-2 overflow-x-auto pb-6 pt-2 no-scrollbar">
+            <!-- 由 JS 動態生成 -->
+        </div>
+
+        <!-- 每週主題任務卡片 -->
+        <div id="weeklyMissionArea">
+            <!-- 由 JS 動態生成 -->
+        </div>
+
+        <!-- 個人行動登記主卡片 -->
+        <div class="bg-white rounded-[3rem] shadow-xl p-8 mb-6 border border-orange-50 relative">
+            <div class="flex justify-between items-start mb-8">
+                <div class="flex-1 mr-2">
+                    <div class="flex items-center gap-2 mb-1">
+                        <input id="memberNameInput" type="text" class="text-2xl font-black text-slate-800 bg-transparent border-b-2 border-dashed border-slate-100 focus:border-orange-400 outline-none w-full pb-1" placeholder="輸入戰友姓名">
+                        <i data-lucide="edit-3" class="w-4 h-4 text-slate-300"></i>
+                    </div>
+                    <div class="flex items-center gap-3 mt-2">
+                        <p id="currentDateScore" class="text-[10px] text-orange-500 font-black uppercase tracking-widest">今日分數：0 P</p>
+                        <div class="h-1 w-1 bg-slate-300 rounded-full"></div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeDate(-1)" class="text-[10px] text-blue-500 font-black hover:underline">← 前一天</button>
+                            <span id="selectedDateLabel" class="text-[10px] font-bold text-slate-400">今日</span>
+                            <button onclick="changeDate(1)" class="text-[10px] text-blue-500 font-black hover:underline">後一天 →</button>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="openHistoryModal()" class="p-4 bg-slate-50 text-slate-600 rounded-2xl hover:bg-blue-50 hover:text-blue-600 transition-all shadow-sm">
+                    <i data-lucide="history" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- 行動按鈕網格 -->
+            <div id="actionGrid" class="grid grid-cols-2 gap-4">
+                <!-- 由 JS 動態生成 -->
+            </div>
+        </div>
+
+        <!-- 團隊英雄榜 -->
+        <div class="bg-white rounded-[2.5rem] shadow-lg p-7 mb-12 border border-slate-100">
+            <h3 class="text-lg font-black text-slate-800 mb-6 flex items-center gap-2"><i data-lucide="trophy" class="w-6 h-6 text-yellow-500"></i> 團隊英雄榜</h3>
+            <div id="leaderboardList" class="space-y-3">
+                <!-- 由 JS 動態生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部導航欄 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-2xl border-t border-slate-100 p-6 flex justify-around items-center z-50 shadow-[0_-15px_35px_rgba(0,0,0,0.1)]">
+        <button class="flex flex-col items-center gap-2 text-orange-500">
+            <i data-lucide="zap" class="w-8 h-8"></i>
+            <span class="text-[10px] font-black uppercase tracking-[0.2em]">行動記錄</span>
+        </button>
+        <button onclick="openRulesModal()" class="flex flex-col items-center gap-2 text-slate-300 hover:text-rose-500">
+            <i data-lucide="clipboard-list" class="w-8 h-8"></i>
+            <span class="text-[10px] font-black uppercase tracking-[0.2em]">規則說明</span>
+        </button>
+        <button onclick="simulateSync()" class="flex flex-col items-center gap-2 text-slate-300">
+            <i id="syncIcon" data-lucide="refresh-cw" class="w-8 h-8"></i>
+            <span id="syncText" class="text-[10px] font-black uppercase tracking-[0.2em]">雲端同步</span>
+        </button>
+    </div>
+
+    <!-- 彈窗區域 (Modals) -->
+    <!-- 1. 規則說明 -->
+    <div id="rulesModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center px-6 bg-slate-900/60 backdrop-blur-md transition-opacity">
+        <div class="bg-white w-full max-w-sm rounded-[3rem] overflow-hidden shadow-2xl">
+            <div class="bg-gradient-to-r from-rose-500 to-pink-500 p-8 text-white flex justify-between items-center">
+                <h2 class="text-2xl font-black text-white">📜 挑戰守則</h2>
+                <button onclick="closeModal('rulesModal')" class="text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <div class="p-8 space-y-6 max-h-[60vh] overflow-y-auto" id="rulesContent">
+                <!-- JS 動態插入內容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 歷史紀錄 -->
+    <div id="historyModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center px-6 bg-slate-900/60 backdrop-blur-md transition-opacity">
+        <div class="bg-white w-full max-w-sm rounded-[3rem] overflow-hidden shadow-2xl">
+            <div class="bg-slate-900 p-8 text-white flex justify-between items-center">
+                <div>
+                    <h2 id="historyTitle" class="text-xl font-black text-white">戰友紀錄</h2>
+                    <p class="text-xs opacity-50 font-bold uppercase tracking-widest mt-1 italic text-white">Action History</p>
+                </div>
+                <button onclick="closeModal('historyModal')" class="text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <div id="historyContent" class="p-8 space-y-5 max-h-[65vh] overflow-y-auto">
+                <!-- JS 動態插入內容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 訊息提示 (Toast) -->
+    <div id="toast" class="fixed top-10 left-1/2 -translate-x-1/2 z-[200] opacity-0 pointer-events-none toast">
+        <div id="toastMessage" class="bg-slate-900 text-white px-6 py-3 rounded-full font-bold shadow-2xl text-sm flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-green-400"></i>
+            <span>數據已保存</span>
+        </div>
+    </div>
+
+    <script>
+        // --- 核心配置 ---
+        const ACTION_ITEMS = [
+            { id: 'greeting', label: '暖心問候/關心客戶', points: 5, icon: 'coffee' },
+            { id: 'course', label: '參與團隊線上課程', points: 10, icon: 'book-open' },
+            { id: 'story', label: '分享產品感人見證', points: 10, icon: 'heart' },
+            { id: 'skyline', label: '送出 Skyline 試用包', points: 10, icon: 'send' },
+            { id: 'shaken', label: '體驗 Shaken 甩脂儀', points: 15, icon: 'zap' },
+            { id: 'p90', label: '體驗 P90 太赫茲理療', points: 25, icon: 'star' },
+            { id: 'service', label: '服務客戶本人及其家人', points: 30, icon: 'home' },
+            { id: 'business', label: '體驗會/商業制度分享', points: 50, icon: 'users' },
+        ];
+
+        const WEEKLY_THEMES = [
+            { week: 1, title: "啟航週：分享為何而做", task: "拍攝或撰寫自己的故事：為何選擇 OlyLife？", bonus: 100 },
+            { week: 2, title: "產品週：P90 細胞充電", task: "邀約 5 位新朋友體驗 P90 細胞充電", bonus: 100 },
+            { week: 3, title: "溫暖週：Skyline 的守護", task: "送出 10 份 Skyline 試用包並獲得回饋", bonus: 100 },
+            { week: 4, title: "感恩週：感謝客戶支持", task: "拍攝影片感謝已購買客戶，給予溫暖與支持", bonus: 100 },
+            { week: 5, title: "家庭週：深耕家庭理療", task: "連續服務同一個家庭 3 位以上的成員", bonus: 100 },
+            { week: 6, title: "見證週：用數據說話", task: "收集並整理 3 個客戶使用產品後的數據改善", bonus: 100 },
+            { week: 7, title: "賦能週：夥伴一對一引導", task: "協助下級夥伴完成一次完整的制度分享", bonus: 100 },
+            { week: 8, title: "健康週：氫水普及日", task: "舉辦一場小型居家氫水測試與體驗會", bonus: 100 },
+            { week: 9, title: "塑形週：Shaken 的奇蹟", task: "紀錄一位客戶連續體驗甩脂儀 7 天的變化", bonus: 100 },
+            { week: 10, title: "領袖週：夢想板製作", task: "帶領戰友製作 2026 夢想藍圖並在群組分享", bonus: 100 },
+            { week: 11, title: "衝刺週：回本 50% 計畫", task: "協助新夥伴在本週完成直推 2 人的目標", bonus: 100 },
+            { week: 12, title: "榮耀週：奇蹟總結", task: "總結 90 天心路歷程，並拍攝感恩影片", bonus: 100 },
+        ];
+
+        // --- 狀態管理 ---
+        let state = {
+            members: [
+                { id: 1, name: '戰友 A', totalScore: 0, dailyRecords: {} },
+                { id: 2, name: '戰友 B', totalScore: 0, dailyRecords: {} },
+                { id: 3, name: '戰友 C', totalScore: 0, dailyRecords: {} },
+                { id: 4, name: '戰友 D', totalScore: 0, dailyRecords: {} },
+            ],
+            activeMemberId: 1,
+            selectedDate: new Date().toISOString().split('T')[0],
+            startDate: new Date().toISOString().split('T')[0]
+        };
+
+        // --- 初始化 ---
+        function init() {
+            const savedData = localStorage.getItem('miracle_team_v9_data');
+            if (savedData) {
+                state = JSON.parse(savedData);
+            } else {
+                state.startDate = new Date().toISOString().split('T')[0];
+            }
+            render();
+        }
+
+        function save() {
+            localStorage.setItem('miracle_team_v9_data', JSON.stringify(state));
+            render();
+        }
+
+        // --- 核心邏輯 ---
+        function getDayDiff(d1, d2) {
+            const date1 = new Date(d1);
+            const date2 = new Date(d2);
+            const diffTime = Math.abs(date2 - date1);
+            return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+        }
+
+        function handleScoreChange(actionId, points, isAdd) {
+            const member = state.members.find(m => m.id === state.activeMemberId);
+            const dateStr = state.selectedDate;
+            
+            if (!member.dailyRecords[dateStr]) {
+                member.dailyRecords[dateStr] = { actions: {}, score: 0 };
+            }
+            
+            const currentCount = member.dailyRecords[dateStr].actions[actionId] || 0;
+            if (!isAdd && currentCount <= 0) return;
+
+            const change = isAdd ? points : -points;
+            member.dailyRecords[dateStr].actions[actionId] = isAdd ? currentCount + 1 : currentCount - 1;
+            member.dailyRecords[dateStr].score = Math.max(0, member.dailyRecords[dateStr].score + change);
+            member.totalScore = Math.max(0, member.totalScore + change);
+            
+            save();
+            showToast(isAdd ? `積分 +${points}` : `積分 -${points}`);
+        }
+
+        function changeDate(days) {
+            const d = new Date(state.selectedDate);
+            d.setDate(d.getDate() + days);
+            state.selectedDate = d.toISOString().split('T')[0];
+            render();
+        }
+
+        function updateMemberName(newName) {
+            const member = state.members.find(m => m.id === state.activeMemberId);
+            member.name = newName || `戰友 ${member.id}`;
+            save();
+        }
+
+        function handleSync() {
+            const syncIcon = document.getElementById('syncIcon');
+            const syncText = document.getElementById('syncText');
+            syncIcon.classList.add('animate-spin');
+            syncText.innerText = "同步中...";
+            
+            setTimeout(() => {
+                syncIcon.classList.remove('animate-spin');
+                syncText.innerText = "同步成功";
+                showToast("雲端同步已完成", true);
+                setTimeout(() => { syncText.innerText = "雲端同步"; }, 2000);
+            }, 1500);
+        }
+
+        // --- UI 渲染 ---
+        function render() {
+            const currentDay = getDayDiff(state.startDate, new Date().toISOString().split('T')[0]);
+            const currentWeek = Math.min(12, Math.ceil(currentDay / 7));
+            const teamTotalScore = state.members.reduce((acc, m) => acc + m.totalScore, 0);
+
+            // 更新儀表板
+            document.getElementById('dayDisplay').innerHTML = `${currentDay}<span class="text-xs opacity-60">/90</span>`;
+            document.getElementById('weekDisplay').innerText = `Week ${currentWeek}`;
+            document.getElementById('teamTotalScore').innerHTML = `${teamTotalScore} <span class="text-xs font-normal">P</span>`;
+            document.getElementById('teamProgressBar').style.width = `${Math.min((teamTotalScore / 10000) * 100, 100)}%`;
+
+            // 渲染戰友切換
+            const memberTabs = document.getElementById('memberTabs');
+            memberTabs.innerHTML = state.members.map(m => `
+                <button onclick="setActiveMember(${m.id})" class="flex-shrink-0 px-6 py-4 rounded-[2rem] font-black text-sm transition-all shadow-lg ${state.activeMemberId === m.id ? 'bg-slate-900 text-white scale-110 z-10 border-2 border-orange-400' : 'bg-white text-slate-500 border border-slate-100'}">
+                    ${m.name}
+                    <span class="block text-[9px] opacity-60 font-bold mt-1 tracking-tighter">${m.totalScore}P</span>
+                </button>
+            `).join('');
+
+            // 渲染主題卡片
+            const theme = WEEKLY_THEMES[currentWeek - 1] || WEEKLY_THEMES[0];
+            const member = state.members.find(m => m.id === state.activeMemberId);
+            const todayRec = member.dailyRecords[state.selectedDate] || { actions: {}, score: 0 };
+            const themeCount = todayRec.actions['theme_task'] || 0;
+
+            document.getElementById('weeklyMissionArea').innerHTML = `
+                <div class="bg-gradient-to-r from-indigo-700 to-blue-600 rounded-[2.5rem] p-7 mb-6 shadow-xl text-white relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10"><i data-lucide="award" class="w-24 h-24 rotate-12"></i></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-yellow-400 text-indigo-900 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-tighter">Weekly Mission</span>
+                            <span class="text-white text-xs font-black tracking-widest opacity-80">Week ${currentWeek}</span>
+                        </div>
+                        <h3 class="text-2xl font-black mb-2">${theme.title}</h3>
+                        <p class="text-sm opacity-90 font-bold mb-6 leading-relaxed border-l-4 border-yellow-400 pl-3">${theme.task}</p>
+                        <div class="flex gap-2">
+                            <button onclick="handleScoreChange('theme_task', ${theme.bonus}, true)" class="flex-1 bg-white text-indigo-700 font-black py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500"></i> 完成挑戰 (+${theme.bonus}P)
+                                ${themeCount > 0 ? `<span class="bg-indigo-100 px-2.5 py-0.5 rounded-full text-xs ml-1 font-black">x${themeCount}</span>` : ''}
+                            </button>
+                            ${themeCount > 0 ? `
+                                <button onclick="handleScoreChange('theme_task', ${theme.bonus}, false)" class="bg-rose-500 text-white px-4 rounded-2xl flex items-center justify-center shadow-lg active:scale-90 transition-all border-2 border-white/20">
+                                    <i data-lucide="rotate-ccw" class="w-5 h-5 text-white"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 更新個人卡片資訊
+            document.getElementById('memberNameInput').value = member.name;
+            document.getElementById('currentDateScore').innerText = `今日進度：${todayRec.score} P`;
+            document.getElementById('selectedDateLabel').innerText = state.selectedDate === new Date().toISOString().split('T')[0] ? '今日' : state.selectedDate.slice(5);
+
+            // 渲染行動網格
+            const actionGrid = document.getElementById('actionGrid');
+            actionGrid.innerHTML = ACTION_ITEMS.map(item => {
+                const count = todayRec.actions[item.id] || 0;
+                return `
+                    <div class="relative group">
+                        <button onclick="handleScoreChange('${item.id}', ${item.points}, true)" class="w-full flex flex-col items-center justify-center p-5 bg-slate-50/80 rounded-[2.5rem] border border-slate-100 hover:bg-white hover:shadow-xl hover:border-orange-200 transition-all active:scale-95 h-full">
+                            <div class="bg-white p-3 rounded-2xl shadow-sm text-orange-500 mb-3"><i data-lucide="${item.icon}" class="w-6 h-6"></i></div>
+                            <span class="text-[11px] font-black text-slate-700 text-center leading-tight mb-2 h-8 flex items-center">${item.label}</span>
+                            <span class="text-[10px] text-white bg-orange-500 px-3 py-1 rounded-full font-black">+${item.points}P</span>
+                            ${count > 0 ? `<span class="absolute top-3 left-3 bg-slate-900 text-white text-[10px] px-2.5 py-1 rounded-xl font-black shadow-lg">x${count}</span>` : ''}
+                        </button>
+                        ${count > 0 ? `
+                            <button onclick="handleScoreChange('${item.id}', ${item.points}, false)" class="absolute -top-1 -right-1 text-rose-500 p-2 bg-white rounded-full shadow-md border border-rose-50">
+                                <i data-lucide="minus-circle" class="w-5 h-5"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            // 渲染英雄榜
+            const leaderboardList = document.getElementById('leaderboardList');
+            const sorted = [...state.members].sort((a,b) => b.totalScore - a.totalScore);
+            leaderboardList.innerHTML = sorted.map((m, idx) => `
+                <div class="flex items-center gap-4 p-4 rounded-3xl transition-all ${idx === 0 ? 'bg-orange-50 border-orange-200' : 'bg-slate-50 border-slate-100'} border">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm shadow-md ${idx === 0 ? 'bg-yellow-400 text-white' : idx === 1 ? 'bg-slate-300 text-white' : 'bg-orange-100 text-orange-600'}">
+                        ${idx + 1}
+                    </div>
+                    <div class="flex-1 font-black text-slate-700">${m.name}</div>
+                    <div class="text-xl font-black text-slate-800">${m.totalScore}<span class="text-[10px] ml-1 opacity-40 font-bold uppercase tracking-widest">Pts</span></div>
+                </div>
+            `).join('');
+
+            // 重新載入 Lucide 圖示
+            lucide.createIcons();
+        }
+
+        // --- 彈窗與小工具 ---
+        function setActiveMember(id) {
+            state.activeMemberId = id;
+            render();
+        }
+
+        function toggleModal(id, show) {
+            const modal = document.getElementById(id);
+            if (show) {
+                modal.classList.remove('hidden');
+                document.body.classList.add('modal-active');
+            } else {
+                modal.classList.add('hidden');
+                document.body.classList.remove('modal-active');
+            }
+        }
+
+        function closeModal(id) { toggleModal(id, false); }
+
+        function openRulesModal() {
+            const rulesContent = document.getElementById('rulesContent');
+            rulesContent.innerHTML = `
+                <div class="bg-rose-50 p-6 rounded-[2rem] border border-rose-100">
+                    <h4 class="font-black text-rose-600 mb-2 flex items-center gap-2"><i data-lucide="award" class="w-4 h-4"></i> MIRAISE 文化</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed font-bold italic">「行正道，奔未來，共創永恆富裕人生」。我們用滿滿的愛，守護身邊每一個家庭。</p>
+                </div>
+                <div class="space-y-4">
+                    <h5 class="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2">每日基礎項目</h5>
+                    ${ACTION_ITEMS.map(i => `<div class="flex justify-between items-center text-xs"><span class="font-black text-slate-700">${i.label}</span><span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full font-black">+${i.points}P</span></div>`).join('')}
+                    <h5 class="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2 mt-6">週主題加碼獎勵</h5>
+                    <div class="flex justify-between items-center text-xs"><span class="font-black text-indigo-600 italic">完成每週指定主題挑戰</span><span class="bg-indigo-600 text-white px-3 py-1 rounded-full font-black">+100P</span></div>
+                </div>
+            `;
+            toggleModal('rulesModal', true);
+            lucide.createIcons();
+        }
+
+        function openHistoryModal() {
+            const member = state.members.find(m => m.id === state.activeMemberId);
+            document.getElementById('historyTitle').innerText = `${member.name} 紀錄`;
+            const content = document.getElementById('historyContent');
+            const records = Object.entries(member.dailyRecords).sort((a,b) => new Date(b[0]) - new Date(a[0]));
+            
+            if (records.length === 0) {
+                content.innerHTML = `<div class="text-center py-10 text-slate-300 font-black italic">尚無歷史數據，跨出奇蹟的第一步！</div>`;
+            } else {
+                content.innerHTML = records.map(([date, data]) => `
+                    <div class="bg-slate-50 p-6 rounded-[2.5rem] border border-slate-100 shadow-sm transition-all hover:bg-white hover:shadow-md">
+                        <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-3">
+                            <span class="font-black text-slate-800 text-sm italic">${date}</span>
+                            <span class="text-orange-600 font-black bg-white px-4 py-1.5 rounded-full shadow-inner text-xs">${data.score} P</span>
+                        </div>
+                        <div class="space-y-2">
+                            ${Object.entries(data.actions).map(([actId, count]) => {
+                                if (actId === 'theme_task') return count > 0 ? `<div class="flex justify-between text-[11px] text-indigo-600 font-black italic bg-indigo-50 px-2 py-1 rounded-lg"><span>🚀 週主題任務達成</span><span>x ${count}</span></div>` : '';
+                                const act = ACTION_ITEMS.find(i => i.id === actId);
+                                return count > 0 ? `<div class="flex justify-between text-[11px] text-slate-500 font-bold px-2"><span>${act?.label}</span><span class="text-slate-800">x ${count}</span></div>` : '';
+                            }).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            toggleModal('historyModal', true);
+        }
+
+        function showToast(msg, isSuccess = false) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.querySelector('span').innerText = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', '-translate-y-2');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', '-translate-y-2');
+            }, 2000);
+        }
+
+        function simulateSync() { handleSync(); }
+
+        // 啟動程式
+        init();
+    </script>
+</body>
+</html>
