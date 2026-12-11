@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本命誌｜把你的命盤，寫成一本看得懂的說明書</title>
+<meta name="description" content="輸入生日，三十秒看見你的本命原型、十二個生活範疇、十年節奏與這一年的重點。紫微斗數白話解析，資料不離開你的手機。">
+<meta property="og:title" content="本命誌｜你的本命原型是哪一個？">
+<meta property="og:description" content="輸入生日，三十秒看見你的本命原型與這一年的重點。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#12141c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="pv-bar" id="pvBar" hidden>預覽模式：這是你的品牌版本試看，尚未正式開通。</div>
+
+<div class="ink">
+  <header class="top">
+    <a class="brand" href="./" id="brandLink"><span class="seal" id="brandSeal">命</span><span id="brandName">本命誌</span></a>
+    <nav><a href="partner.html" id="navPartner">老師合作</a><span class="host" id="hostTag" hidden></span></nav>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="heroEyebrow">Zi Wei Dou Shu · 紫微斗數白話解析</p>
+      <h1>把你的命盤，<br>寫成一本<em>看得懂</em>的說明書</h1>
+      <p class="lede" id="heroLede">輸入生日，當場看見你的本命原型、十二個生活範疇、十年節奏，以及這一年最值得放心思的地方。</p>
+      <svg class="dial" viewBox="0 0 400 400" aria-hidden="true">
+        <g class="spin" fill="none" stroke="#b3925c" stroke-opacity=".55">
+          <circle cx="200" cy="200" r="190"/>
+          <g id="dialTicks"></g>
+        </g>
+        <g class="spin2" fill="none" stroke="#b3925c" stroke-opacity=".35" stroke-dasharray="2 7"><circle cx="200" cy="200" r="150"/></g>
+        <circle cx="200" cy="200" r="104" fill="none" stroke="#c4442f" stroke-opacity=".7"/>
+        <rect x="158" y="158" width="84" height="84" rx="10" fill="#c4442f"/>
+        <text x="200" y="222" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="58" fill="#fff">命</text>
+      </svg>
+      <ul class="chips">
+        <li>當場看到結果</li><li>不必懂命理</li><li>資料不離開你的手機</li>
+      </ul>
+
+      <form class="form" id="form" novalidate>
+        <h2>輸入你的出生資料</h2>
+        <p class="hint">使用國曆（西元）生日。出生時間越準，命盤越準。</p>
+        <label class="fld"><span>稱呼（只顯示在你的畫面與分享圖）</span><input id="fName" maxlength="12" placeholder="例如：小安" autocomplete="off"></label>
+        <div class="row">
+          <label class="fld"><span>出生日期</span><input id="fDate" type="date" min="1900-01-01" max="2100-12-31" required></label>
+          <label class="fld"><span>出生時間</span><input id="fTime" type="time" required></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="fUnknown"><span>不確定出生時間（列出十二個時辰的可能，讓我挑）</span></label>
+        <div class="row">
+          <label class="fld"><span>出生地</span><select id="fCity"></select></label>
+          <div class="fld"><span>性別（決定十年運的走向）</span>
+            <div class="seg"><label><input type="radio" name="g" value="女" checked><span>女</span></label><label><input type="radio" name="g" value="男"><span>男</span></label></div>
+          </div>
+        </div>
+        <label class="chk" id="dstRow" hidden><input type="checkbox" id="fDst"><span>出生時當地正在實施夏令時間（日光節約時間）。台灣 1946–1961、1974、1975、1979 年的夏季曾實施，不確定可先不勾。</span></label>
+        <div class="acts">
+          <button class="btn wide" type="submit">看我的本命誌</button>
+          <button class="btn ghost wide sm" type="button" id="btnSample">先看一份範例</button>
+        </div>
+        <p class="err" id="formErr" role="alert" hidden></p>
+        <p class="priv">所有計算都在你的瀏覽器完成，出生資料不會上傳。</p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- 時辰候選 -->
+<section id="candSec" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Which one is you</p>
+    <h2 class="sec-h">哪一個最像你？</h2>
+    <p class="sec-sub">出生時間每兩小時換一個時辰，命盤也跟著不同。下面是這一天十二個時辰各自的本命原型，挑最像你的一個先看；日後查到出生證明，再回來確認。</p>
+    <div class="cands" id="cands"></div>
+  </div>
+</section>
+
+<main id="result" hidden>
+  <!-- 原型 -->
+  <section>
+    <div class="wrap">
+      <div id="timeNote"></div>
+      <div class="arch" id="arch"></div>
+      <div class="trio" id="trio"></div>
+      <div class="share">
+        <button class="btn" id="btnShare" type="button">存成分享圖</button>
+        <button class="btn ghost" id="btnAgain" type="button">換一個生日</button>
+      </div>
+      <p class="priv" style="color:var(--mute)">分享圖只有原型與關鍵字，不含出生資料。</p>
+    </div>
+  </section>
+
+  <!-- 十二範疇 -->
+  <section style="background:var(--paper2)">
+    <div class="wrap">
+      <p class="eyebrow">Twelve Areas</p>
+      <h2 class="sec-h">你的十二個生活範疇</h2>
+      <p class="sec-sub">命盤把人生分成十二格。點輪盤上的任何一格，看那個範疇裡的你。</p>
+      <svg class="wheel" id="wheel" viewBox="0 0 400 400" role="img" aria-label="十二宮位輪盤"></svg>
+      <div id="doms"></div>
+    </div>
+  </section>
+
+  <!-- 四化 -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Four Currents</p>
+      <h2 class="sec-h">你出生就帶著的四股力量</h2>
+      <p class="sec-sub">出生那一年，會讓四顆星各多出一種傾向，稱為「四化」。它們落在哪一格，那個範疇就特別有戲。</p>
+      <div class="hua-grid" id="hua"></div>
+    </div>
+  </section>
+
+  <div id="deep">
+    <!-- 十年 -->
+    <section class="ink">
+      <div class="wrap">
+        <p class="eyebrow">Decades</p>
+        <h2 class="sec-h">你的十年節奏</h2>
+        <p class="sec-sub">命盤每十年換一個主場，稱為「大限」。知道現在站在哪一格，就知道力氣該優先放哪裡。年齡為虛歲。</p>
+        <ol class="tl" id="tl"></ol>
+      </div>
+    </section>
+
+    <!-- 流年 -->
+    <section>
+      <div class="wrap">
+        <p class="eyebrow">This Year</p>
+        <h2 class="sec-h">這一年，把心思放在哪裡</h2>
+        <p class="sec-sub">每一年的重點會落在不同的格子。這裡不說哪一年好或壞，只告訴你哪裡值得多放心思，以及可以先做的一件事。</p>
+        <div class="yr-tabs" id="yrTabs"></div>
+        <div id="yr"></div>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section style="background:var(--paper2)">
+      <div class="wrap">
+        <p class="eyebrow">Ask AI</p>
+        <h2 class="sec-h">想問得更深？帶著你的盤去問 AI</h2>
+        <p class="sec-sub">勾選想問的題目，按一下複製，貼到你慣用的 AI（ChatGPT、Claude、Gemini 都可以）。指令裡已經放好你的命盤與回答規則。</p>
+        <div id="qs"></div>
+        <button class="btn" id="btnCopy" type="button">複製提問指令</button><span class="copied" id="copied" role="status"></span>
+      </div>
+    </section>
+
+    <!-- 專業盤 -->
+    <section>
+      <div class="wrap">
+        <details class="fold">
+          <summary>專業盤面（給懂命理的你，或你的老師）</summary>
+          <p class="sec-sub" style="margin:6px 0 16px;font-size:14px">十二宮主星、輔星、亮度、生年四化與大限起訖。安星採通行版本。</p>
+          <div class="pro" id="pro"></div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <div id="lockSec" hidden>
+    <section>
+      <div class="wrap">
+        <div class="lock">
+          <h3>深度章節：十年節奏、流年重點、AI 提問包、專業盤面</h3>
+          <p id="lockText">這些章節由你的老師開放。向老師索取通行碼，或直接預約一對一解讀。</p>
+          <a class="btn sm" id="lockCta" target="_blank" rel="noopener" hidden></a>
+          <form class="code" id="codeForm"><input id="codeIn" placeholder="輸入通行碼" autocomplete="off" aria-label="通行碼"><button class="btn sm" type="submit">解鎖</button></form>
+          <p class="err" id="codeErr" style="color:var(--accent)" role="alert" hidden>通行碼不正確，請再確認。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 老師 / 合作 CTA -->
+  <section class="ink cta">
+    <div class="wrap">
+      <p class="eyebrow" id="ctaEyebrow">Next step</p>
+      <h2 id="ctaTitle">看見之後，找一個人陪你走下一步</h2>
+      <p id="ctaText">文字只能說到傾向。把這份本命誌帶給一位你信任的老師，談你真正在意的那件事。</p>
+      <a class="btn" id="ctaBtn" href="partner.html">我是老師，想用這套工具</a>
+    </div>
+  </section>
+</main>
+
+<section id="why">
+  <div class="wrap">
+    <p class="eyebrow">Why this one</p>
+    <h2 class="sec-h">和其他命理網站不一樣的三件事</h2>
+    <div class="three">
+      <div><b>結果當場給你</b><span>不必先付款，也不必自己把命盤貼去問 AI，才看得到第一段解讀。</span></div>
+      <div><b>每句話都有出處</b><span>每段解讀都標出根據哪一格、哪一顆星，懂的人可以對照專業盤面。</span></div>
+      <div><b>說傾向，不說定論</b><span>不嚇人、不賣化解。看見之後配一個做得到的行動，決定在你手上。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="background:var(--paper2)">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2 class="sec-h" style="margin-bottom:20px">常見問題</h2>
+    <div id="faq"></div>
+    <p style="margin:22px 0 0"><button class="btn ghost sm" id="btnClear" type="button">清除存在這台裝置上的資料</button></p>
+  </div>
+</section>
+
+<footer class="ink">
+  <p id="footBrand">本命誌 BENMING</p>
+  <p>解讀內容是自我認識的參考，不能取代醫療、法律或財務專業意見。<br>排盤引擎：iztro（MIT License）。<a href="partner.html">老師合作方案</a></p>
+</footer>
+
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+<script src="vendor/iztro.min.js" defer></script>
+<script src="content.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

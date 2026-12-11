@@ -1,0 +1,19 @@
+{
+  "demo": {
+    "name": "示範老師",
+    "title": "本命誌 示範夥伴",
+    "tagline": "這是老師品牌版的示範。輸入生日，當場看見你的本命原型，再決定要不要約我談。",
+    "accent": "#2f6f6a",
+    "label": "預約一對一解讀",
+    "url": "https://example.com/"
+  },
+  "demo-lock": {
+    "name": "示範老師",
+    "title": "示範：深度章節需通行碼",
+    "tagline": "這個示範把深度章節鎖起來，通行碼是 demo1234。",
+    "accent": "#6a4c93",
+    "label": "向老師索取通行碼",
+    "url": "https://example.com/",
+    "unlockHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  }
+}
