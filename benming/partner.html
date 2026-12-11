@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>老師合作｜本命誌：掛上你的名字的命盤解析站</title>
+<meta name="description" content="給命理老師與身心靈工作者：三分鐘做出掛著你名字的命盤解析站，當作名單入口與諮詢工具。">
+<meta name="theme-color" content="#12141c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ink">
+  <header class="top">
+    <a class="brand" href="./"><span class="seal">命</span><span>本命誌</span></a>
+    <nav><a href="./">回到解析</a></nav>
+  </header>
+  <section class="hero" style="padding-bottom:56px">
+    <div class="wrap">
+      <p class="eyebrow">For teachers &amp; practitioners</p>
+      <h1>掛上<em>你的名字</em>的<br>命盤解析站</h1>
+      <p class="lede">你負責人與解讀，工具交給我們。個案在你的品牌頁輸入生日，當場看到自己的本命原型，下一步就是預約你。</p>
+      <ul class="chips"><li>三分鐘產生你的版本</li><li>不必寫程式</li><li>個案資料不經過任何伺服器</li></ul>
+
+      <form class="form" id="pf" novalidate>
+        <h2>先做一個你的版本看看</h2>
+        <p class="hint">填完按「產生預覽」，馬上看到掛著你名字的網站。這只是預覽，不會送出任何資料。</p>
+        <label class="fld"><span>品牌或老師名稱（最多 16 字）</span><input id="pName" maxlength="16" placeholder="例如：青禾命理" required></label>
+        <label class="fld"><span>頭銜（選填）</span><input id="pTitle" maxlength="24" placeholder="例如：紫微斗數諮詢師"></label>
+        <label class="fld"><span>首頁的一句話（選填）</span><input id="pTag" maxlength="80" placeholder="例如：先看懂自己，再決定下一步。"></label>
+        <label class="fld"><span>預約連結（LINE、IG 或表單，需為 https://）</span><input id="pUrl" type="url" maxlength="300" placeholder="https://lin.ee/..."></label>
+        <div class="fld"><span>主色</span>
+          <div class="swatches" id="sw"></div>
+        </div>
+        <div class="acts">
+          <button class="btn wide" type="submit">產生預覽</button>
+        </div>
+        <p class="err" id="pErr" role="alert" hidden></p>
+        <div id="pOut" hidden>
+          <div class="out" id="pLink"></div>
+          <div class="acts">
+            <a class="btn wide" id="pOpen" target="_blank" rel="noopener">打開我的預覽版本</a>
+            <button class="btn ghost wide sm" type="button" id="pCopy">複製開通申請資料</button>
+          </div>
+          <p class="priv" id="pMsg">預覽連結會顯示「尚未開通」。正式開通後，你會拿到一個短網址，並可以設定通行碼。</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">What you get</p>
+    <h2 class="sec-h">它替你做三件事</h2>
+    <div class="three">
+      <div><b>名單入口</b><span>一張會被轉傳的「本命原型」分享圖，圖上是你的品牌名。看到的人點進來，進的是你的頁面。</span></div>
+      <div><b>諮詢前的暖身</b><span>個案先看完自己的十二個範疇，帶著具體問題來找你，諮詢時間花在真正需要你的地方。</span></div>
+      <div><b>諮詢時的工具</b><span>內建專業盤面：主星、輔星、亮度、四化、大限，手機就能開，不必另外排盤。</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--paper2)">
+  <div class="wrap">
+    <p class="eyebrow">Plans</p>
+    <h2 class="sec-h">三種合作方式</h2>
+    <p class="sec-sub">費用依方案與合作深度洽談。</p>
+    <div class="plan">
+      <div class="pcard"><h3>推廣夥伴</h3><p class="who">適合：剛起步、想先試試的老師</p>
+        <ul><li>專屬品牌連結與分享圖</li><li>你的預約按鈕</li><li>全部章節對個案開放</li></ul></div>
+      <div class="pcard"><h3>品牌授權</h3><p class="who">適合：已有固定個案的老師</p>
+        <ul><li>推廣夥伴的全部內容</li><li>自訂主色與首頁文案</li><li>深度章節通行碼：你決定誰能看</li></ul></div>
+      <div class="pcard"><h3>區域代理</h3><p class="who">適合：帶學生、開課、有社群的老師</p>
+        <ul><li>品牌授權的全部內容</li><li>可為你的學生開通子品牌</li><li>共同開發你的流派解讀內容</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Compare</p>
+    <h2 class="sec-h" style="margin-bottom:20px">自己來，和用本命誌</h2>
+    <table class="cmp">
+      <tr><th></th><th>自己來</th><th>用本命誌</th></tr>
+      <tr><td>排盤</td><td>請個案去別的網站排好再截圖</td><td>在你的頁面輸入生日，自動排好並校正出生時間</td></tr>
+      <tr><td>初步解讀</td><td>每個人都要從頭講一次基本觀念</td><td>個案先讀完白話版，你從重點開始</td></tr>
+      <tr><td>曝光</td><td>靠自己寫貼文</td><td>個案主動分享帶有你品牌的原型圖</td></tr>
+      <tr><td>個資</td><td>生日留在對話紀錄裡</td><td>計算在個案的手機完成，你和我們都不經手</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="faq" style="background:var(--paper2)">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2 class="sec-h" style="margin-bottom:20px">老師常問</h2>
+    <details><summary>解讀內容會不會跟我的流派衝突？</summary><p>白話解讀只寫各派共通的基本星性與宮位意義，並且每一段都標出依據。細部論斷留給你在諮詢裡發揮。安星採通行版本。</p></details>
+    <details><summary>個案的資料會被你們拿走嗎？</summary><p>不會。排盤與解讀都在個案自己的瀏覽器完成，網站沒有後端，也不收集出生資料。</p></details>
+    <details><summary>通行碼安全嗎？</summary><p>通行碼用來區分「誰看得到深度章節」，是方便管理的門檻，不是防破解的加密。適合搭配課程或諮詢發放。</p></details>
+    <details><summary>我不是紫微斗數老師，也能用嗎？</summary><p>可以。塔羅、人類圖、占星、身心靈教練都能把它當成破冰與名單工具，再接回你自己的服務。</p></details>
+  </div>
+</section>
+
+<footer class="ink">
+  <p>本命誌 BENMING</p>
+  <p>解讀內容是自我認識的參考，不能取代醫療、法律或財務專業意見。<br>排盤引擎：iztro（MIT License）。</p>
+</footer>
+<script src="partner.js" defer></script>
+</body>
+</html>
